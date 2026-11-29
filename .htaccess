@@ -1,0 +1,11 @@
+ RewriteEngine On
+RewriteBase /
+
+# 1. Agar koi bina .php ke URL hit kare (jaise /trending), toh andar se .php wali file load ho jaye
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^([^\.]+)/?$ $1.php [L]
+
+# 2. Agar koi jaan boojh kar .php likh kar khole (jaise /trending.php), toh usko permanently redirect kar do clean URL pe
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,7}\s/+(.+)\.php[\s?] [NC]
+RewriteRule ^ %1 [R=301,L]
